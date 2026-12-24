@@ -4,8 +4,8 @@ Free, browser-based 3D configurator for cycloidal gearboxes. Adjust the geometry
 inspect every part, animate the drive, and export STL / 3MF / G-code — all computed
 locally in the browser with WebGL. No install, no account, no backend.
 
-**Live demo:** https://cyroact-demo.pages.dev/
-**Mirror:** https://pisit2019.github.io/cyroact-demo/
+**Live demo:** https://cyroact.com/
+**Mirror:** https://cyroact-demo.pages.dev/
 
 ## Features
 
@@ -23,15 +23,15 @@ locally in the browser with WebGL. No install, no account, no backend.
 
 | Preset | Link |
 |---|---|
-| Default 9:1 (N = 10, Ø80 pin circle, Ø108 housing) | https://cyroact-demo.pages.dev/ |
-| FDM print — 0.3 mm hole clearance | https://cyroact-demo.pages.dev/#p=eyJ2IjoxLCJwIjp7InByaW50X2NsZWFyYW5jZSI6MC4zfX0 |
-| Mode 2 — output rotates | https://cyroact-demo.pages.dev/#p=eyJ2IjoxLCJwIjp7Im1vZGVfZmlnIjoxfX0 |
-| Two discs — higher torque | https://cyroact-demo.pages.dev/#p=eyJ2IjoxLCJwIjp7Im51bV9wbGF0ZXMiOjJ9fQ |
+| Default 9:1 (N = 10, Ø80 pin circle, Ø108 housing) | https://cyroact.com/ |
+| FDM print — 0.3 mm hole clearance | https://cyroact.com/#p=eyJ2IjoxLCJwIjp7InByaW50X2NsZWFyYW5jZSI6MC4zfX0 |
+| Mode 2 — output rotates | https://cyroact.com/#p=eyJ2IjoxLCJwIjp7Im1vZGVfZmlnIjoxfX0 |
+| Two discs — higher torque | https://cyroact.com/#p=eyJ2IjoxLCJwIjp7Im51bV9wbGF0ZXMiOjJ9fQ |
 
 ## Theory
 
 How the cycloidal profile, contact normal, and reduction ratio are derived:
-https://cyroact-demo.pages.dev/theory/
+https://cyroact.com/theory/
 
 ## Third-party notices
 
