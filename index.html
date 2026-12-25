@@ -151,9 +151,35 @@
       }
 
       .sb-title {
+        position: relative;
         padding: 10px 12px 8px;
         background: #111111; /* = lil-gui --title-background-color */
         border-bottom: 1px solid #333333;
+      }
+
+      /* ปุ่มปิด drawer ของ sidebar — แสดงเฉพาะจอแคบ ≤900px (ดู @media ท้ายไฟล์) */
+      .sb-drawer-close {
+        display: none;
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 26px;
+        height: 26px;
+        padding: 0;
+        border: 1px solid #3a3a3a;
+        border-radius: 6px;
+        background: #2a2a2a;
+        color: #ebebeb;
+        font-size: 16px;
+        line-height: 1;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sb-drawer-close:hover {
+        background: #3a3a3a;
+        color: #ffffff;
       }
 
       .sb-title-main {
@@ -521,6 +547,23 @@
         z-index: 12;
       }
 
+      /* ปุ่ม ☰ Parts — แสดงเฉพาะจอแคบ (≤900px) เป็นปุ่มแรกของ quick actions */
+      #quick-actions #sidebar-toggle {
+        display: none;
+      }
+
+      /* ฉากกั้นหลัง drawer (จอแคบ) — คลิกเพื่อปิด sidebar */
+      #sidebar-backdrop {
+        position: absolute;
+        inset: 0;
+        z-index: 25;
+        background: rgba(8, 10, 14, 0.5);
+      }
+
+      #sidebar-backdrop[hidden] {
+        display: none;
+      }
+
       #quick-actions button {
         display: inline-flex;
         align-items: center;
@@ -839,28 +882,94 @@
         z-index: 12; /* เหนือ sidebar (10) — ห้ามถูกบัง ทุกขนาดจอ */
       }
 
-      /* จอแคบ: quick actions เรียงแนวนอน และเลื่อน readout ลงมาไม่ให้ทับกัน */
+      /* ---------------------------------------------------------------
+         📱 Responsive (≤900px) — sidebar เป็น drawer เลื่อนจากซ้าย + แถบบน
+         [☰ Parts] [Share] [Export] [Help] · readout ลงมาอยู่ใต้แถบบน
+         · แผง Controls เริ่มใต้ readout เว้นที่ด้านล่างให้แถบปุ่มชิ้นที่เลือก
+         · triad X/Y/Z ชิดซ้ายล่าง · status pill อยู่ขวาของ triad
+         (mobileDrawer.ts เป็นคนสลับคลาส .open / ซ่อน-แสดง backdrop)
+         --------------------------------------------------------------- */
       @media (max-width: 900px) {
+        #sidebar {
+          width: min(320px, 88vw);
+          transform: translateX(-104%);
+          visibility: hidden;
+          transition: transform 0.22s ease, visibility 0s linear 0.22s;
+          z-index: 30;
+          box-shadow: 12px 0 34px rgba(0, 0, 0, 0.45);
+        }
+
+        #sidebar.open {
+          transform: translateX(0);
+          visibility: visible;
+          transition: transform 0.22s ease;
+        }
+
+        .sb-title {
+          padding-right: 42px;
+        }
+
+        .sb-drawer-close {
+          display: inline-flex;
+        }
+
         #quick-actions {
+          top: 8px;
+          left: 8px;
           flex-direction: row;
+          flex-wrap: nowrap;
+          max-width: calc(100vw - 16px);
+        }
+
+        #quick-actions #sidebar-toggle {
+          display: inline-flex;
+        }
+
+        #quick-actions button[aria-expanded='true'] {
+          background: rgba(255, 255, 255, 0.18);
+          border-color: rgba(255, 255, 255, 0.34);
         }
 
         #core-readout {
           top: 46px;
+          /* left:50% แบบฐานจำกัดความกว้างเหลือครึ่งจอ → ข้อความขึ้น 3 บรรทัดแล้วชนแผง Controls
+             เปลี่ยนเป็นยึดขอบซ้าย-ขวาแล้วจัดกึ่งกลางเอง เพื่อให้ใช้ได้เต็มความกว้าง */
+          left: 0;
+          right: 0;
+          margin: 0 auto;
+          width: fit-content;
+          max-width: calc(100% - 16px);
+          transform: none;
         }
 
-        /* จอแคบ: ห้ามทับ sidebar (238px) หรือแผง lil-gui (~280px) — ยึดช่วงกลางระหว่างสองแผง */
+        #gui-root {
+          top: 98px;
+          right: 8px;
+          max-height: calc(100% - 98px - 8px - 112px);
+          z-index: 14;
+        }
+
+        #axis-gizmo {
+          left: 8px;
+          bottom: 8px;
+        }
+
+        #status {
+          left: 136px;
+          right: auto;
+          bottom: 8px;
+          max-width: calc(100% - 144px);
+          padding: 5px 8px;
+          font-size: 11px;
+        }
+
         #part-actions {
-          left: 244px;
-          right: 286px;
-          bottom: 140px;
-          transform: none;
-          max-width: none;
+          bottom: 60px;
           gap: 3px;
         }
 
         #part-actions .pa-label {
-          max-width: 100%;
+          max-width: 150px;
           font-size: 11px;
           padding: 3px 6px;
         }
@@ -870,16 +979,73 @@
           font-size: 11px;
         }
       }
+
+      @media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+        #sidebar,
+        #sidebar.open {
+          transition: none;
+        }
+      }
+
+      /* ---------------------------------------------------------------
+         📱 มือถือ (≤640px) — ปุ่มแถบบนเล็กลง · readout เล็กลง ·
+         แถบปุ่มชิ้นที่เลือกกินเต็มความกว้าง เหนือ triad (bottom = 8 + 120 + 8)
+         · แผง Controls เว้นที่ด้านล่างให้แถบปุ่มชิ้นที่เลือก
+         --------------------------------------------------------------- */
+      @media (max-width: 640px) {
+        #quick-actions button {
+          padding: 4px 7px;
+          font-size: 11px;
+        }
+
+        #core-readout {
+          top: 44px;
+          padding: 4px 10px;
+          font-size: 11.5px;
+        }
+
+        #gui-root {
+          top: 94px;
+          max-height: calc(100% - 94px - 8px - 236px);
+        }
+
+        #status {
+          font-size: 10.5px;
+          padding: 4px 7px;
+        }
+
+        #part-actions {
+          left: 8px;
+          right: 8px;
+          bottom: 136px;
+          transform: none;
+          max-width: none;
+        }
+
+        #part-actions .pa-label {
+          max-width: 100%;
+        }
+      }
     </style>
-    <script type="module" crossorigin src="./assets/index-MY6CXbaa.js"></script>
+    <script type="module" crossorigin src="./assets/index-B7DmEtXq.js"></script>
   </head>
   <body>
     <div id="app">
       <canvas id="viewport"></canvas>
-      <div id="sidebar"></div>
+      <div id="sidebar" aria-label="Parts list"></div>
+      <div id="sidebar-backdrop" hidden></div>
       <div id="gui-root"></div>
       <div id="core-readout"></div>
       <div id="quick-actions" role="toolbar" aria-label="Quick actions">
+        <button
+          type="button"
+          id="sidebar-toggle"
+          aria-controls="sidebar"
+          aria-expanded="false"
+          title="Show or hide the parts list"
+        >
+          ☰ Parts
+        </button>
         <button type="button" id="qa-share" title="Copy a share link that restores these settings">
           🔗 Share
         </button>
@@ -930,7 +1096,8 @@
           <section class="help-section">
             <h3>Parts &amp; parameters</h3>
             <ul class="help-list">
-              <li><span class="help-text"><b>Click</b> a part in the 3D view or the list on the left to edit it in the right-hand panel. Hover = blue, selected = amber; click empty space to deselect.</span></li>
+              <li><span class="help-text"><b>Click</b> a part in the 3D view or the parts list (on phones: <b>☰ Parts</b>) to edit it in the Controls panel. Hover = blue, selected = amber; click empty space to deselect.</span></li>
+              <li><span class="help-text">On phones and small screens the parts list opens as a slide-in drawer from <b>☰ Parts</b> (or <kbd>/</kbd>) — tap a part to jump straight to its parameters.</span></li>
               <li><span class="help-text"><b>◎ Isolate</b> (or <kbd>I</kbd>) shows only the selected part — press again to bring everything back.</span></li>
               <li><span class="help-text"><b>Reset part</b> restores the selected part's parameters; <b>↩ Undo</b> (<kbd>Ctrl</kbd> <kbd>Z</kbd>) steps back through changes.</span></li>
               <li><span class="help-text">The checkbox shows / hides a part or a whole group.</span></li>
