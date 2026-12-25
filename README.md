@@ -37,6 +37,9 @@ locally in the browser with WebGL. No install, no account, no backend.
   button in the quick-action bar (saved in the browser; first visit follows the
   browser language), plus dark sidebar, keyboard shortcuts, section / x-ray /
   explode views, and a `?` quick-guide dialog (mouse, shortcuts, parts, export)
+- Custom 3D background colour under **Display ▸ Background color**: click the
+  colour swatch or type any `#rrggbb` hex value; it applies live and is saved
+  in this browser only (not in workspace files or share links)
 - Workspace ▸ **Examples** dropdown: load a ready-made setup in one click —
   Default 9:1, FDM print (0.3 mm hole clearance), Mode 2 (output rotates) or
   Two discs (higher torque); it also shows *Custom / current settings* once you
