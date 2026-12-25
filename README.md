@@ -31,10 +31,25 @@ locally in the browser with WebGL. No install, no account, no backend.
   (OBJ, GLB), screenshot, and CNC G-code / BOM under CAM
 - English UI, dark sidebar, keyboard shortcuts, section / x-ray / explode views,
   and a `?` quick-guide dialog (mouse, shortcuts, parts, export)
+- Workspace ▸ **Examples** dropdown: load a ready-made setup in one click —
+  Default 9:1, FDM print (0.3 mm hole clearance), Mode 2 (output rotates) or
+  Two discs (higher torque); it also shows *Custom / current settings* once you
+  tweak anything, and loads through the same undo / share-link / autosave path
+- Accessibility: landmark roles and labels on every region (skip link to the
+  Controls panel, live status announcements, labelled controls), visible focus
+  rings, full keyboard support for the X/Y/Z view triad (Tab to it, arrow keys
+  to pick an axis, Enter / Space to snap, Esc to clear), a focus trap + focus
+  restore in the mobile parts drawer, larger touch targets on coarse pointers,
+  and instant camera snaps with animations disabled under
+  `prefers-reduced-motion`
 - X/Y/Z axis-view triad (bottom-left of the 3D view): hover to see the view name,
-  click any axis to smoothly snap the camera to that view
+  click any axis to smoothly snap the camera to that view (keyboard: focus it and
+  use arrow keys + Enter / Space)
 
 ## Preset configurations
+
+The same presets are available in the app under **Workspace ▸ Examples**, and as
+direct links:
 
 | Preset | Link |
 |---|---|

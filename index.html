@@ -184,6 +184,7 @@
 
       .sb-title-main {
         display: block;
+        margin: 0;
         font-size: 15px;
         font-weight: 700;
         letter-spacing: 0.2px;
@@ -194,7 +195,7 @@
         display: block;
         margin-top: 2px;
         font-size: 11px;
-        color: #9a9a9a;
+        color: #a3abb3;
       }
 
       .sb-compact {
@@ -281,7 +282,7 @@
       .sb-search-status {
         padding: 4px 12px 0;
         font-size: 11px;
-        color: #9a9a9a;
+        color: #a3abb3;
       }
 
       .sb-search-status[hidden] {
@@ -362,7 +363,7 @@
 
       .sb-module-count {
         font-size: 11px;
-        color: #9a9a9a;
+        color: #a3abb3;
       }
 
       .sb-parts {
@@ -460,7 +461,12 @@
       }
 
       .sb-part-row[data-state='skipped'] .sb-label {
-        color: #7f8a93;
+        color: #9aa6b0;
+      }
+
+      /* แถวที่ถูกเลือกพื้นน้ำเงินเข้ม — ป้ายต้องสว่างพอแม้เป็นชิ้นที่ถูกข้าม */
+      .sb-part-row.selected .sb-label {
+        color: #f2f5f8;
       }
 
       .sb-dot {
@@ -492,7 +498,7 @@
         gap: 4px;
         padding: 8px 12px 12px;
         font-size: 11px;
-        color: #9a9a9a;
+        color: #a3abb3;
       }
 
       .sb-legend-item {
@@ -843,6 +849,81 @@
         pointer-events: none;
       }
 
+      /* ขณะทำงานนาน (สร้าง geometry/ส่งออก) — spinner หน้าข้อความ (main.ts ใส่คลาส .busy) */
+      #status.busy::before {
+        content: '';
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        margin-right: 6px;
+        vertical-align: -1px;
+        border: 2px solid rgba(51, 51, 51, 0.25);
+        border-top-color: #333333;
+        border-radius: 50%;
+        animation: cy-spin 0.7s linear infinite;
+      }
+
+      @keyframes cy-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ---------------------------------------------------------------
+         ⌨️ Accessibility (r45) — skip link + กรอบโฟกัสที่มองเห็นชัดทุกธีมมืด
+         --------------------------------------------------------------- */
+      .skip-link {
+        position: absolute;
+        left: 8px;
+        top: -60px;
+        z-index: 40;
+        padding: 8px 12px;
+        border: 1px solid #4c9aff;
+        border-radius: 6px;
+        background: #111111;
+        color: #ffffff;
+        font: 600 12px 'Leelawadee UI', 'Noto Sans Thai', system-ui, sans-serif;
+        text-decoration: none;
+        transition: top 0.15s ease;
+      }
+
+      .skip-link:focus {
+        top: 8px;
+        outline: 2px solid #4c9aff;
+        outline-offset: 2px;
+      }
+
+      #sidebar :is(button, input, a):focus-visible {
+        outline: 2px solid #4c9aff;
+        outline-offset: -2px;
+      }
+
+      #sidebar .sb-toggle:focus-visible,
+      #sidebar .sb-search input:focus-visible {
+        outline-offset: 1px;
+      }
+
+      #help-dialog :is(button, a):focus-visible,
+      #gui-root .lil-gui :is(input, select, button):focus-visible {
+        outline: 2px solid #4c9aff;
+        outline-offset: 1px;
+      }
+
+      #gui-root:focus-visible {
+        outline: 2px solid #4c9aff;
+        outline-offset: 2px;
+        border-radius: 6px;
+      }
+
+      #axis-gizmo:focus {
+        outline: none;
+      }
+
+      #axis-gizmo:focus-visible {
+        outline: 2px solid #4c9aff;
+        outline-offset: 2px;
+      }
+
       /* ---------------------------------------------------------------
          Axis view triad มุมล่างซ้ายของจอ 3D (เหนือ status pill)
          คลิก X/Y/Z แล้วกล้องไถลไปมุมมองแกนนั้น (render/axisGizmo.ts)
@@ -1026,16 +1107,57 @@
           max-width: 100%;
         }
       }
+
+      /* 👆 จอสัมผัส: ปุ่ม/แถวในรายการสูงขึ้นให้กดถนัด (เป้า ≥ ~32 px) */
+      @media (pointer: coarse) {
+        #quick-actions button,
+        #part-actions button {
+          min-height: 32px;
+        }
+
+        .sb-module-head,
+        .sb-bearing-head {
+          padding-top: 9px;
+          padding-bottom: 9px;
+        }
+
+        .sb-part {
+          padding-top: 8px;
+          padding-bottom: 8px;
+        }
+
+        .sb-drawer-close,
+        #help-close {
+          width: 32px;
+          height: 32px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .skip-link,
+        .sb-caret {
+          transition: none;
+        }
+
+        #status.busy::before {
+          animation: none;
+        }
+      }
     </style>
-    <script type="module" crossorigin src="./assets/index-B7DmEtXq.js"></script>
+    <script type="module" crossorigin src="./assets/index-AABLY1Jo.js"></script>
   </head>
   <body>
     <div id="app">
-      <canvas id="viewport"></canvas>
-      <div id="sidebar" aria-label="Parts list"></div>
-      <div id="sidebar-backdrop" hidden></div>
-      <div id="gui-root"></div>
-      <div id="core-readout"></div>
+      <a class="skip-link" id="skip-to-controls" href="#gui-root">Skip to controls panel</a>
+      <canvas
+        id="viewport"
+        role="img"
+        aria-label="3D view of the cycloidal gearbox — click a part to select it, drag to orbit, right-drag to pan, scroll to zoom"
+      ></canvas>
+      <div id="sidebar" role="complementary" aria-label="Parts list"></div>
+      <div id="sidebar-backdrop" aria-hidden="true" hidden></div>
+      <div id="gui-root" tabindex="-1" role="region" aria-label="Controls panel"></div>
+      <div id="core-readout" role="note" aria-label="Gear ratio and maximum mesh angle"></div>
       <div id="quick-actions" role="toolbar" aria-label="Quick actions">
         <button
           type="button"
@@ -1056,10 +1178,15 @@
           ? Help
         </button>
       </div>
-      <canvas id="axis-gizmo" aria-label="Axis view selector: click X, Y or Z to look along that axis"></canvas>
+      <canvas
+        id="axis-gizmo"
+        tabindex="0"
+        role="application"
+        aria-label="Axis view selector: Right, Left, Back, Front, Top and Bottom views. With the triad focused, use the arrow keys to choose a view and Enter to apply it, or click an axis letter."
+      ></canvas>
       <div id="part-actions" role="toolbar" aria-label="Selected part actions" hidden></div>
       <div id="part-tooltip" role="tooltip" hidden><span class="pt-label"></span><span class="pt-key"></span></div>
-      <div id="status">Loading 3D scene…</div>
+      <div id="status" role="status" aria-live="polite" aria-atomic="true">Loading 3D scene…</div>
       <dialog id="help-dialog" aria-labelledby="help-title">
         <div class="help-head">
           <h2 id="help-title">CYROACT — Quick guide</h2>
@@ -1072,7 +1199,7 @@
               <li><span class="help-keys"><kbd>Left drag</kbd></span><span class="help-text">Orbit around the model</span></li>
               <li><span class="help-keys"><kbd>Right drag</kbd></span><span class="help-text">Pan the view</span></li>
               <li><span class="help-keys"><kbd>Wheel</kbd> <kbd>Pinch</kbd></span><span class="help-text">Zoom in / out</span></li>
-              <li><span class="help-keys"><kbd>X</kbd> <kbd>Y</kbd> <kbd>Z</kbd></span><span class="help-text">Click an axis on the triad (bottom-left) — the camera glides to that view</span></li>
+              <li><span class="help-keys"><kbd>X</kbd> <kbd>Y</kbd> <kbd>Z</kbd></span><span class="help-text">Click an axis on the triad (bottom-left) — the camera glides to that view. Keyboard: focus the triad with <kbd>Tab</kbd>, pick with arrow keys, apply with <kbd>Enter</kbd></span></li>
             </ul>
           </section>
           <section class="help-section">
@@ -1091,6 +1218,7 @@
               <li><span class="help-keys"><kbd>G</kbd> <kbd>A</kbd></span><span class="help-text">Grid / axes on / off</span></li>
               <li><span class="help-keys"><kbd>/</kbd></span><span class="help-text">Search parts</span></li>
               <li><span class="help-keys"><kbd>?</kbd></span><span class="help-text">This guide</span></li>
+              <li><span class="help-text">Everything works from the keyboard too — <kbd>Tab</kbd> reaches every control (the first <kbd>Tab</kbd> offers <b>Skip to controls</b>), focus is outlined in blue, and with reduced motion enabled the camera snaps instead of gliding.</span></li>
             </ul>
           </section>
           <section class="help-section">
@@ -1112,6 +1240,7 @@
               <li><span class="help-text">Right panel → <b>Export</b>: STL / 3MF for 3D printing, OBJ / GLB for CAD.</span></li>
               <li><span class="help-text"><b>G-Code &amp; BOM (CAM)</b>: CNC / Wire-EDM G-code, BOM (CSV), mass report.</span></li>
               <li><span class="help-text"><b>Share</b> copies a link that restores these settings — the values live in the link only, nothing is uploaded.</span></li>
+              <li><span class="help-text"><b>Workspace → Examples</b> loads ready-made setups: Default 9:1, FDM clearance, Mode 2 or two discs.</span></li>
               <li><span class="help-text">Settings are saved in this browser; <b>Workspace</b> → Export / Import (.json) moves them.</span></li>
             </ul>
           </section>
