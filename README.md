@@ -13,6 +13,10 @@ locally in the browser with WebGL. No install, no account, no backend.
   housing size, disc count, print clearance, and more
 - 68 individual parts with a searchable list (`/` focuses search), per-part parameter
   panel, visibility toggles, and hover tooltips on every control
+- Pick parts right in the 3D view: hover for a blue glow + name tooltip, click to
+  select (amber glow, sidebar/panel follow, empty click deselects), `I` or the
+  floating bar to Isolate, Reset part to defaults, and `Ctrl+Z` to undo the last
+  change (works in Section / X-ray mode too)
 - Standard ball / needle bearing catalog sizes (6902, 6810, HK series)
 - Mode 1 (inverted, housing rotates) and Mode 2 (output rotates) with live animation
 - Share any configuration by URL — values are stored only in the link fragment

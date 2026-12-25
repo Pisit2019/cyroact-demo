@@ -674,6 +674,120 @@
         }
       }
 
+      /* ---------------------------------------------------------------
+         แถบปุ่มลอยของ "ชิ้นที่เลือกอยู่" (ล่างกลางจอ เหนือ status pill)
+         + tooltip ชื่อชิ้นตอน hover ในมุมมอง 3D (main.ts / ui/partActions.ts)
+         --------------------------------------------------------------- */
+      #part-actions {
+        position: absolute;
+        left: 50%;
+        bottom: 46px;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+        max-width: calc(100vw - 24px);
+        padding: 4px;
+        border-radius: 10px;
+        background: rgba(24, 28, 34, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        z-index: 12;
+      }
+
+      #part-actions[hidden] {
+        display: none;
+      }
+
+      .pa-label {
+        padding: 4px 8px;
+        font: 600 12px 'Leelawadee UI', 'Noto Sans Thai', system-ui, sans-serif;
+        color: #ffb000;
+        max-width: 220px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+
+      .pa-label[hidden] {
+        display: none;
+      }
+
+      #part-actions button {
+        padding: 5px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #ebebeb;
+        font: 600 12px 'Leelawadee UI', 'Noto Sans Thai', system-ui, sans-serif;
+        line-height: 1.2;
+        cursor: pointer;
+      }
+
+      #part-actions button:hover {
+        background: rgba(255, 255, 255, 0.14);
+        border-color: rgba(255, 255, 255, 0.28);
+      }
+
+      #part-actions button:focus-visible {
+        outline: 2px solid #4c9aff;
+        outline-offset: 1px;
+      }
+
+      #part-actions button:disabled {
+        opacity: 0.38;
+        cursor: default;
+      }
+
+      #part-actions button:disabled:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+
+      #part-actions button[hidden] {
+        display: none;
+      }
+
+      #pa-isolate[aria-pressed='true'] {
+        background: #ffa000;
+        border-color: #ffa000;
+        color: #1a1a1a;
+      }
+
+      #pa-clear {
+        padding: 5px 8px;
+      }
+
+      #part-tooltip {
+        position: fixed;
+        left: 0;
+        top: 0;
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        padding: 4px 8px;
+        border-radius: 6px;
+        background: rgba(17, 20, 25, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #ffffff;
+        font: 600 12px 'Leelawadee UI', 'Noto Sans Thai', system-ui, sans-serif;
+        white-space: nowrap;
+        pointer-events: none;
+        z-index: 20;
+      }
+
+      #part-tooltip[hidden] {
+        display: none;
+      }
+
+      .pt-key {
+        color: #9aa4b2;
+        font: 11px ui-monospace, Consolas, monospace;
+      }
+
       #status {
         position: absolute;
         left: 382px;
@@ -734,9 +848,30 @@
         #core-readout {
           top: 46px;
         }
+
+        /* จอแคบ: ห้ามทับ sidebar (238px) หรือแผง lil-gui (~280px) — ยึดช่วงกลางระหว่างสองแผง */
+        #part-actions {
+          left: 244px;
+          right: 286px;
+          bottom: 140px;
+          transform: none;
+          max-width: none;
+          gap: 3px;
+        }
+
+        #part-actions .pa-label {
+          max-width: 100%;
+          font-size: 11px;
+          padding: 3px 6px;
+        }
+
+        #part-actions button {
+          padding: 4px 7px;
+          font-size: 11px;
+        }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-B_o_CqSe.js"></script>
+    <script type="module" crossorigin src="./assets/index-MY6CXbaa.js"></script>
   </head>
   <body>
     <div id="app">
@@ -756,6 +891,8 @@
         </button>
       </div>
       <canvas id="axis-gizmo" aria-label="Axis view selector: click X, Y or Z to look along that axis"></canvas>
+      <div id="part-actions" role="toolbar" aria-label="Selected part actions" hidden></div>
+      <div id="part-tooltip" role="tooltip" hidden><span class="pt-label"></span><span class="pt-key"></span></div>
       <div id="status">Loading 3D scene…</div>
       <dialog id="help-dialog" aria-labelledby="help-title">
         <div class="help-head">
@@ -776,6 +913,8 @@
             <h3>Keyboard shortcuts</h3>
             <ul class="help-list">
               <li><span class="help-keys"><kbd>Space</kbd></span><span class="help-text">Play / pause animation</span></li>
+              <li><span class="help-keys"><kbd>I</kbd></span><span class="help-text">Isolate the selected part</span></li>
+              <li><span class="help-keys"><kbd>Ctrl</kbd> <kbd>Z</kbd></span><span class="help-text">Undo the last change</span></li>
               <li><span class="help-keys"><kbd>R</kbd></span><span class="help-text">Back to the opening view</span></li>
               <li><span class="help-keys"><kbd>F</kbd></span><span class="help-text">Frame the visible parts</span></li>
               <li><span class="help-keys"><kbd>P</kbd></span><span class="help-text">Perspective / parallel projection</span></li>
@@ -791,7 +930,9 @@
           <section class="help-section">
             <h3>Parts &amp; parameters</h3>
             <ul class="help-list">
-              <li><span class="help-text">Click a part in the <b>list on the left</b> to edit it in the right-hand panel.</span></li>
+              <li><span class="help-text"><b>Click</b> a part in the 3D view or the list on the left to edit it in the right-hand panel. Hover = blue, selected = amber; click empty space to deselect.</span></li>
+              <li><span class="help-text"><b>◎ Isolate</b> (or <kbd>I</kbd>) shows only the selected part — press again to bring everything back.</span></li>
+              <li><span class="help-text"><b>Reset part</b> restores the selected part's parameters; <b>↩ Undo</b> (<kbd>Ctrl</kbd> <kbd>Z</kbd>) steps back through changes.</span></li>
               <li><span class="help-text">The checkbox shows / hides a part or a whole group.</span></li>
               <li><span class="help-text">Type in <b>Search parts</b> (or press <kbd>/</kbd>) to filter by name or key — <kbd>Enter</kbd> opens the first match.</span></li>
               <li><span class="help-text"><b>Compact list</b> folds each bearing into one row.</span></li>
