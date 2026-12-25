@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feedback &amp; Comments — CYROACT 3D Cycloidal Gearbox Viewer</title>
+    <meta
+      name="description"
+      content="Tried the CYROACT cycloidal gearbox 3D viewer? Share your feedback, report what confused you and suggest ideas. Comments are powered by GitHub Discussions via Giscus."
+    />
+    <meta name="author" content="Pisitpong Chadit" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://cyroact.com/feedback/" />
+    <meta name="theme-color" content="#0b0f14" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Feedback &amp; Comments — CYROACT" />
+    <meta property="og:description" content="Tell us how the CYROACT 3D cycloidal gearbox viewer worked for you — comments are public on GitHub Discussions." />
+    <meta property="og:url" content="https://cyroact.com/feedback/" />
+    <meta property="og:image" content="https://cyroact-demo.pages.dev/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0f14'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23f2c14e' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='none' stroke='%236ea8fe' stroke-width='4'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg: #0b0f14;
+        --bg-2: #0e141b;
+        --panel: #111820;
+        --panel-2: #0d141b;
+        --line: #26313d;
+        --line-soft: #1c252f;
+        --text: #dbe4ec;
+        --text-strong: #f3f7fa;
+        --muted: #93a1af;
+        --muted-2: #6f7d8b;
+        --accent: #6ea8fe;
+        --accent-dim: #2b4d78;
+        --gold: #f2c14e;
+        --gold-dim: #5c4a1d;
+        --sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        --wrap: 920px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--accent);
+        text-underline-offset: 3px;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      .wrap {
+        width: min(var(--wrap), calc(100% - 48px));
+        margin-inline: auto;
+      }
+
+      .skip {
+        position: absolute;
+        left: 12px;
+        top: -60px;
+        z-index: 100;
+        padding: 8px 14px;
+        border-radius: 6px;
+        background: var(--gold);
+        color: #15120a;
+        font-weight: 700;
+      }
+
+      .skip:focus {
+        top: 12px;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        border-bottom: 1px solid var(--line);
+        background: rgba(11, 15, 20, 0.9);
+        backdrop-filter: blur(10px);
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        min-height: 58px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 9px;
+        color: var(--text-strong);
+        font-weight: 750;
+        letter-spacing: 0.08em;
+        font-size: 0.95rem;
+        text-decoration: none;
+      }
+
+      .brand:hover {
+        text-decoration: none;
+        color: var(--gold);
+      }
+
+      .brand small {
+        color: var(--muted);
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        font-size: 0.66rem;
+      }
+
+      .topnav {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 0.82rem;
+      }
+
+      .topnav a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      .topnav a:hover {
+        color: var(--text-strong);
+      }
+
+      .topnav a[aria-current='page'] {
+        color: var(--text-strong);
+        font-weight: 600;
+      }
+
+      .topnav .viewer-link {
+        padding: 6px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--text);
+      }
+
+      .topnav .viewer-link:hover {
+        border-color: var(--accent-dim);
+        background: rgba(110, 168, 254, 0.08);
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+        background:
+          radial-gradient(900px 420px at 18% -20%, rgba(110, 168, 254, 0.16), transparent 65%),
+          radial-gradient(700px 380px at 88% 8%, rgba(242, 193, 78, 0.07), transparent 60%),
+          var(--bg-2);
+      }
+
+      .hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+        background-size: 44px 44px;
+        pointer-events: none;
+      }
+
+      .hero-inner {
+        position: relative;
+        padding: 52px 0 42px;
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        color: var(--gold);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0 0 14px;
+        color: var(--text-strong);
+        font-size: clamp(2.1rem, 5.4vw, 3.1rem);
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+      }
+
+      .lede {
+        margin: 0;
+        max-width: 62ch;
+        color: var(--text);
+        font-size: 1.05rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 36px;
+        padding: 7px 15px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--panel-2);
+        color: var(--text);
+        font-size: 0.86rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .button:hover {
+        text-decoration: none;
+        border-color: var(--accent-dim);
+        background: rgba(110, 168, 254, 0.08);
+      }
+
+      .button.primary {
+        border-color: var(--gold-dim);
+        background: rgba(242, 193, 78, 0.1);
+        color: var(--text-strong);
+      }
+
+      .button.primary:hover {
+        border-color: var(--gold);
+        background: rgba(242, 193, 78, 0.16);
+      }
+
+      main section.content {
+        padding: 34px 0 12px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--panel);
+        padding: 18px 20px;
+      }
+
+      .card h2 {
+        margin: 0 0 10px;
+        color: var(--text-strong);
+        font-size: 1rem;
+        letter-spacing: 0.01em;
+      }
+
+      .card p {
+        margin: 0 0 10px;
+      }
+
+      .card p:last-child {
+        margin-bottom: 0;
+      }
+
+      .card ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+
+      .card li {
+        margin: 6px 0;
+      }
+
+      .card li::marker {
+        color: var(--gold);
+      }
+
+      .muted {
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .tip {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border: 1px solid var(--line-soft);
+        border-left: 3px solid var(--gold);
+        border-radius: 8px;
+        background: var(--panel-2);
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      .tip code {
+        padding: 1px 5px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #0a0e13;
+        color: var(--text);
+        font-size: 0.82em;
+      }
+
+      .comments-card {
+        margin-top: 16px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--panel);
+        padding: 18px 20px 20px;
+      }
+
+      .comments-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px 18px;
+        margin-bottom: 12px;
+      }
+
+      .comments-head h2 {
+        margin: 0;
+        color: var(--text-strong);
+        font-size: 1.12rem;
+      }
+
+      .comments-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .giscus-wrap {
+        min-height: 120px;
+      }
+
+      .comments-note {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      .comments-status {
+        margin: 0;
+        padding: 18px 4px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .comments-status[hidden] {
+        display: none;
+      }
+
+      .comments-fallback {
+        margin: 10px 0 0;
+        padding: 10px 12px;
+        border: 1px solid var(--gold-dim);
+        border-radius: 8px;
+        background: rgba(242, 193, 78, 0.07);
+        color: var(--text);
+        font-size: 0.86rem;
+      }
+
+      .comments-fallback[hidden] {
+        display: none;
+      }
+
+      .page-footer {
+        margin-top: 44px;
+        border-top: 1px solid var(--line);
+        background: #080c10;
+      }
+
+      .page-footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 24px;
+        padding: 24px 0 32px;
+        color: var(--muted-2);
+        font-size: 0.76rem;
+      }
+
+      .page-footer nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+
+      .page-footer a {
+        color: var(--muted);
+      }
+
+      .page-footer a:hover {
+        color: var(--text);
+      }
+
+      @media (max-width: 720px) {
+        .grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 640px) {
+        body {
+          font-size: 15px;
+        }
+
+        .wrap {
+          width: min(var(--wrap), calc(100% - 28px));
+        }
+
+        .hero-inner {
+          padding: 40px 0 32px;
+        }
+
+        .topnav {
+          gap: 11px;
+          font-size: 0.75rem;
+        }
+
+        .topnav .viewer-link {
+          padding: 5px 9px;
+        }
+
+        .brand small {
+          display: none;
+        }
+
+        .card,
+        .comments-card {
+          padding: 15px 16px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="../">CYROACT <small>FEEDBACK</small></a>
+        <nav class="topnav" aria-label="Site">
+          <a href="../">3D Viewer</a>
+          <a href="../theory/">Theory</a>
+          <a href="./" aria-current="page">Feedback</a>
+          <a href="../THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener">Notices</a>
+          <a class="viewer-link" href="../">Open the viewer</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="wrap hero-inner">
+          <p class="eyebrow">CYROACT · Cycloidal gearbox 3D viewer</p>
+          <h1 id="page-title">Feedback &amp; Comments</h1>
+          <p class="lede">
+            You tried the viewer — now tell us how it went. What clicked, what took a moment to figure out,
+            what you would like to see next. Every comment lands in a public GitHub Discussion, so everyone
+            can read it and reply.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="../">← Back to the 3D viewer</a>
+            <a class="button" href="https://github.com/Pisit2019/cyroact-demo/discussions" target="_blank" rel="noopener">
+              Open GitHub Discussions
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap content" aria-label="Guidance for your comment">
+        <div class="grid">
+          <article class="card">
+            <h2>What to share</h2>
+            <ul>
+              <li>What worked well — and anything that was hard to discover.</li>
+              <li>Something that looked wrong, broke, or felt slow.</li>
+              <li>Ideas for the 3D viewer, the exported files or the gearbox itself.</li>
+              <li>How the parts, animation and export felt on your device.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h2>Make it easy to reproduce</h2>
+            <ul>
+              <li>Which part or preset you were trying (for example <em>FDM print</em> or <em>Two discs</em>).</li>
+              <li>What you expected to happen and what happened instead.</li>
+              <li>Browser, device and operating system.</li>
+              <li>A screenshot if you can — it helps a lot.</li>
+            </ul>
+            <p class="tip">
+              Want to share the exact setup? In the viewer open <strong>Workspace ▸ Copy share link</strong>
+              and paste the link in your comment. The settings travel in the link only — nothing is uploaded
+              until you post.
+            </p>
+          </article>
+        </div>
+
+        <section class="comments-card" aria-labelledby="comments-title">
+          <div class="comments-head">
+            <h2 id="comments-title">Comments</h2>
+            <p>Powered by GitHub Discussions via Giscus · sign in with GitHub to post</p>
+          </div>
+          <div class="giscus-wrap">
+            <p class="comments-status" id="comments-status" role="status">Loading comments…</p>
+            <div class="giscus" id="comments-widget"></div>
+          </div>
+          <p class="comments-note">
+            Comments are public and stored in the
+            <a href="https://github.com/Pisit2019/cyroact-demo/discussions" target="_blank" rel="noopener">cyroact-demo Discussions</a>
+            on GitHub, so you need a GitHub account to write or react. Please keep feedback about the viewer
+            and do not paste private information. Be kind — this is a small demo project.
+          </p>
+          <p class="comments-fallback" id="comments-fallback" hidden>
+            The comment box could not load (script blocked, offline, or GitHub is unavailable).
+            You can still read and post comments directly on
+            <a href="https://github.com/Pisit2019/cyroact-demo/discussions" target="_blank" rel="noopener">GitHub Discussions</a>.
+          </p>
+          <noscript>
+            <p class="comments-fallback">
+              JavaScript is turned off, so the comment box cannot load. Please use
+              <a href="https://github.com/Pisit2019/cyroact-demo/discussions">GitHub Discussions</a> instead.
+            </p>
+          </noscript>
+        </section>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <div class="wrap">
+        <span>© 2026 Pisitpong Chadit · CYROACT · Version 0.0.1</span>
+        <nav aria-label="Footer">
+          <a href="../">3D Viewer</a>
+          <a href="../theory/">Theory</a>
+          <a href="../THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener">Notices</a>
+          <a href="#content">Back to top</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        const widget = document.getElementById('comments-widget');
+        const status = document.getElementById('comments-status');
+        const fallback = document.getElementById('comments-fallback');
+        let settled = false;
+        let timer = 0;
+        const hasFrame = () => widget.querySelector('iframe') !== null;
+        const finish = () => {
+          if (settled || !hasFrame()) return;
+          settled = true;
+          window.clearTimeout(timer);
+          status.hidden = true;
+          fallback.hidden = true;
+          observer.disconnect();
+        };
+        const observer = new MutationObserver(finish);
+        observer.observe(widget, { childList: true, subtree: true });
+        window.addEventListener('message', (event) => {
+          if (event.origin === 'https://giscus.app') finish();
+        });
+        timer = window.setTimeout(() => {
+          if (hasFrame()) return finish();
+          settled = true;
+          observer.disconnect();
+          status.hidden = true;
+          fallback.hidden = false;
+        }, 10000);
+      })();
+    </script>
+    <script
+      src="https://giscus.app/client.js"
+      data-repo="Pisit2019/cyroact-demo"
+      data-repo-id="R_kgDOVTlpNg"
+      data-category="Announcements"
+      data-category-id="DIC_kwDOVTlpNs4DOVAg"
+      data-mapping="pathname"
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="transparent_dark"
+      data-lang="en"
+      crossorigin="anonymous"
+      async
+    ></script>
+  </body>
+</html>

@@ -48,6 +48,12 @@ locally in the browser with WebGL. No install, no account, no backend.
 - X/Y/Z axis-view triad (bottom-left of the 3D view): hover to see the view name,
   click any axis to smoothly snap the camera to that view (keyboard: focus it and
   use arrow keys + Enter / Space)
+- Feedback & Comments page (`/feedback/`, linked from the sidebar footer, Help
+  dialog and the Theory page): visitors can leave public feedback in a threaded
+  comment box powered by [Giscus](https://giscus.app) + GitHub Discussions on
+  this repository. The main viewer stays fully offline — only the feedback page
+  loads the Giscus widget from `giscus.app` (MIT). Posting requires a GitHub
+  account; comments are public and can be moderated on GitHub.
 
 ## Preset configurations
 
@@ -65,6 +71,17 @@ direct links:
 
 How the cycloidal profile, contact normal, and reduction ratio are derived:
 https://cyroact.com/theory/
+
+## Feedback
+
+Tried the viewer? Leave a comment or read what others said:
+https://cyroact.com/feedback/
+
+Comments live in the public
+[GitHub Discussions](https://github.com/Pisit2019/cyroact-demo/discussions)
+of this repository (category **Announcements**, one thread per page, created by
+the [Giscus](https://giscus.app) app). A GitHub account is needed to post or
+react; you can also open Discussions directly if the widget is blocked.
 
 ## Third-party notices
 
