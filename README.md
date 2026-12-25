@@ -11,13 +11,17 @@ locally in the browser with WebGL. No install, no account, no backend.
 
 - Parametric single-stage cycloidal drive: pin circle Ø, pin count, eccentricity,
   housing size, disc count, print clearance, and more
-- 68 individual parts with a per-part parameter panel and visibility toggles
+- 68 individual parts with a searchable list (`/` focuses search), per-part parameter
+  panel, visibility toggles, and hover tooltips on every control
 - Standard ball / needle bearing catalog sizes (6902, 6810, HK series)
 - Mode 1 (inverted, housing rotates) and Mode 2 (output rotates) with live animation
 - Share any configuration by URL — values are stored only in the link fragment
-  (`#p=...`), never sent to a server
-- Export: STL (per part), OBJ, 3MF, and CNC G-code
-- English UI, dark sidebar, keyboard shortcuts, section / x-ray / explode views
+  (`#p=...`), never sent to a server; quick Share / Export / Help buttons sit over
+  the 3D view
+- Export grouped by purpose: 3D printing (STL, STL per part, 3MF), CAD / mesh
+  (OBJ, GLB), screenshot, and CNC G-code / BOM under CAM
+- English UI, dark sidebar, keyboard shortcuts, section / x-ray / explode views,
+  and a `?` quick-guide dialog (mouse, shortcuts, parts, export)
 - X/Y/Z axis-view triad (bottom-left of the 3D view): hover to see the view name,
   click any axis to smoothly snap the camera to that view
 

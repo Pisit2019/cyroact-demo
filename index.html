@@ -187,6 +187,81 @@
         height: 13px;
       }
 
+      /* ---------------------------------------------------------------
+         ช่องค้นหาชิ้นส่วน (sidebar.ts) — กรองตามชื่อ/key
+         ขณะค้นหา กลุ่ม/ตลับลูกปืนที่มีคำตรงถูกเปิดด้วยคลาส .search-open
+         โดยไม่แตะสถานะพับ/กางเดิมของผู้ใช้
+         --------------------------------------------------------------- */
+      .sb-search {
+        padding: 8px 10px 0;
+      }
+
+      .sb-search-box {
+        position: relative;
+      }
+
+      .sb-search input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 5px 26px 5px 8px;
+        border: 1px solid #3a3a3a;
+        border-radius: 5px;
+        background: #141414;
+        color: #ebebeb;
+        font: inherit;
+        font-size: 12px;
+      }
+
+      .sb-search input::placeholder {
+        color: #7f8a93;
+      }
+
+      .sb-search input:focus {
+        outline: none;
+        border-color: #4c9aff;
+      }
+
+      /* ซ่อนปุ่มกากบาทดั้งเดิมของ type=search — ใช้ปุ่มของเราเองให้หน้าตาเหมือนกันทุกเบราว์เซอร์ */
+      .sb-search input::-webkit-search-cancel-button {
+        display: none;
+      }
+
+      .sb-search-clear {
+        position: absolute;
+        top: 50%;
+        right: 4px;
+        transform: translateY(-50%);
+        width: 18px;
+        height: 18px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: #333333;
+        color: #cfd6dd;
+        font-size: 12px;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      .sb-search-clear:hover {
+        background: #444444;
+        color: #ffffff;
+      }
+
+      .sb-search-clear[hidden] {
+        display: none;
+      }
+
+      .sb-search-status {
+        padding: 4px 12px 0;
+        font-size: 11px;
+        color: #9a9a9a;
+      }
+
+      .sb-search-status[hidden] {
+        display: none;
+      }
+
       .sb-module {
         border-bottom: 1px solid #333333;
       }
@@ -237,12 +312,21 @@
         transition: transform 0.12s;
       }
 
+      .sb-module[hidden] {
+        display: none;
+      }
+
       .sb-module.collapsed .sb-caret {
         transform: rotate(-90deg);
       }
 
-      .sb-module.collapsed .sb-parts {
+      .sb-module.collapsed:not(.search-open) .sb-parts {
         display: none;
+      }
+
+      /* กลุ่มที่ถูกเปิดเพราะคำค้น — ลูกศรชี้ลงเหมือนกางอยู่ */
+      .sb-module.collapsed.search-open .sb-caret {
+        transform: rotate(0deg);
       }
 
       .sb-module-name {
@@ -296,8 +380,12 @@
         transform: rotate(-90deg);
       }
 
-      .sb-bearing.collapsed .sb-bearing-parts {
+      .sb-bearing.collapsed:not(.search-open) .sb-bearing-parts {
         display: none;
+      }
+
+      .sb-bearing.collapsed.search-open .sb-caret {
+        transform: rotate(0deg);
       }
 
       .sb-bearing-parts {
@@ -417,6 +505,175 @@
         text-decoration: underline;
       }
 
+      /* ---------------------------------------------------------------
+         Quick actions มุมบนซ้ายของจอ 3D — Share / Export / Help
+         (ปุ่ม Share = คัดลอกลิงก์แชร์ · Export = เปิดแผง Controls เลื่อนไปโฟลเดอร์ Export
+          · Help = เปิดหน้าต่าง quick guide)
+         --------------------------------------------------------------- */
+      #quick-actions {
+        position: absolute;
+        top: 12px;
+        left: 250px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        z-index: 12;
+      }
+
+      #quick-actions button {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 6px;
+        background: rgba(24, 28, 34, 0.72);
+        color: #ebebeb;
+        font: 600 12px 'Leelawadee UI', 'Noto Sans Thai', system-ui, sans-serif;
+        line-height: 1.2;
+        cursor: pointer;
+      }
+
+      #quick-actions button:hover {
+        background: rgba(42, 48, 58, 0.92);
+        border-color: rgba(255, 255, 255, 0.28);
+      }
+
+      #quick-actions button:focus-visible {
+        outline: 2px solid #4c9aff;
+        outline-offset: 1px;
+      }
+
+      /* ---------------------------------------------------------------
+         Help dialog — quick guide (mouse, keyboard shortcuts, parts, export)
+         เปิดจากปุ่ม ? Help หรือกด ? (Shift+/) · ปิดด้วย Esc / คลิกนอกกรอบ / ปุ่ม ×
+         --------------------------------------------------------------- */
+      #help-dialog {
+        width: min(760px, calc(100vw - 32px));
+        max-height: min(84vh, 740px);
+        padding: 0;
+        border: 1px solid #444444;
+        border-radius: 10px;
+        background: #1f1f1f;
+        color: #ebebeb;
+        font-family: 'Leelawadee UI', 'Noto Sans Thai', system-ui, sans-serif;
+        font-size: 12.5px;
+        line-height: 1.5;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+        color-scheme: dark;
+      }
+
+      #help-dialog[open] {
+        display: flex;
+        flex-direction: column;
+      }
+
+      #help-dialog::backdrop {
+        background: rgba(10, 12, 16, 0.55);
+      }
+
+      .help-head {
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 16px;
+        background: #151515;
+        border-bottom: 1px solid #333333;
+        border-radius: 10px 10px 0 0;
+      }
+
+      .help-head h2 {
+        margin: 0;
+        font-size: 15px;
+        color: #ffffff;
+      }
+
+      #help-close {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: 1px solid #3a3a3a;
+        border-radius: 6px;
+        background: #2a2a2a;
+        color: #ebebeb;
+        font-size: 16px;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      #help-close:hover {
+        background: #3a3a3a;
+        color: #ffffff;
+      }
+
+      .help-body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 24px;
+        padding: 14px 18px 16px;
+        overflow-y: auto;
+      }
+
+      .help-section h3 {
+        margin: 0 0 7px;
+        font-size: 11.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: #8ab4f8;
+      }
+
+      .help-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .help-list li {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+
+      .help-keys {
+        flex: none;
+        min-width: 104px;
+        color: #cfd6dd;
+      }
+
+      .help-list kbd {
+        display: inline-block;
+        padding: 1px 6px;
+        margin-right: 2px;
+        border: 1px solid #4a4a4a;
+        border-bottom-width: 2px;
+        border-radius: 4px;
+        background: #2c2c2c;
+        color: #ffffff;
+        font: 600 11px ui-monospace, Consolas, monospace;
+        white-space: nowrap;
+      }
+
+      .help-text {
+        color: #d5dbe1;
+      }
+
+      .help-text b {
+        color: #ffffff;
+        font-weight: 600;
+      }
+
+      @media (max-width: 640px) {
+        .help-body {
+          grid-template-columns: 1fr;
+        }
+      }
+
       #status {
         position: absolute;
         left: 382px;
@@ -467,8 +724,19 @@
         pointer-events: none;
         z-index: 12; /* เหนือ sidebar (10) — ห้ามถูกบัง ทุกขนาดจอ */
       }
+
+      /* จอแคบ: quick actions เรียงแนวนอน และเลื่อน readout ลงมาไม่ให้ทับกัน */
+      @media (max-width: 900px) {
+        #quick-actions {
+          flex-direction: row;
+        }
+
+        #core-readout {
+          top: 46px;
+        }
+      }
     </style>
-    <script type="module" crossorigin src="./assets/index-CMYkuAlQ.js"></script>
+    <script type="module" crossorigin src="./assets/index-B_o_CqSe.js"></script>
   </head>
   <body>
     <div id="app">
@@ -476,8 +744,71 @@
       <div id="sidebar"></div>
       <div id="gui-root"></div>
       <div id="core-readout"></div>
+      <div id="quick-actions" role="toolbar" aria-label="Quick actions">
+        <button type="button" id="qa-share" title="Copy a share link that restores these settings">
+          🔗 Share
+        </button>
+        <button type="button" id="qa-export" title="Open the export options in the Controls panel">
+          ⬇ Export
+        </button>
+        <button type="button" id="qa-help" title="Quick guide: mouse, keyboard shortcuts and tips (?)">
+          ? Help
+        </button>
+      </div>
       <canvas id="axis-gizmo" aria-label="Axis view selector: click X, Y or Z to look along that axis"></canvas>
       <div id="status">Loading 3D scene…</div>
+      <dialog id="help-dialog" aria-labelledby="help-title">
+        <div class="help-head">
+          <h2 id="help-title">CYROACT — Quick guide</h2>
+          <button type="button" id="help-close" aria-label="Close help" title="Close (Esc)">×</button>
+        </div>
+        <div class="help-body">
+          <section class="help-section">
+            <h3>Move the camera</h3>
+            <ul class="help-list">
+              <li><span class="help-keys"><kbd>Left drag</kbd></span><span class="help-text">Orbit around the model</span></li>
+              <li><span class="help-keys"><kbd>Right drag</kbd></span><span class="help-text">Pan the view</span></li>
+              <li><span class="help-keys"><kbd>Wheel</kbd> <kbd>Pinch</kbd></span><span class="help-text">Zoom in / out</span></li>
+              <li><span class="help-keys"><kbd>X</kbd> <kbd>Y</kbd> <kbd>Z</kbd></span><span class="help-text">Click an axis on the triad (bottom-left) — the camera glides to that view</span></li>
+            </ul>
+          </section>
+          <section class="help-section">
+            <h3>Keyboard shortcuts</h3>
+            <ul class="help-list">
+              <li><span class="help-keys"><kbd>Space</kbd></span><span class="help-text">Play / pause animation</span></li>
+              <li><span class="help-keys"><kbd>R</kbd></span><span class="help-text">Back to the opening view</span></li>
+              <li><span class="help-keys"><kbd>F</kbd></span><span class="help-text">Frame the visible parts</span></li>
+              <li><span class="help-keys"><kbd>P</kbd></span><span class="help-text">Perspective / parallel projection</span></li>
+              <li><span class="help-keys"><kbd>E</kbd></span><span class="help-text">Explode view on / off</span></li>
+              <li><span class="help-keys"><kbd>X</kbd></span><span class="help-text">X-Ray on / off</span></li>
+              <li><span class="help-keys"><kbd>B</kbd></span><span class="help-text">Outline edges on / off</span></li>
+              <li><span class="help-keys"><kbd>C</kbd></span><span class="help-text">Section view on / off</span></li>
+              <li><span class="help-keys"><kbd>G</kbd> <kbd>A</kbd></span><span class="help-text">Grid / axes on / off</span></li>
+              <li><span class="help-keys"><kbd>/</kbd></span><span class="help-text">Search parts</span></li>
+              <li><span class="help-keys"><kbd>?</kbd></span><span class="help-text">This guide</span></li>
+            </ul>
+          </section>
+          <section class="help-section">
+            <h3>Parts &amp; parameters</h3>
+            <ul class="help-list">
+              <li><span class="help-text">Click a part in the <b>list on the left</b> to edit it in the right-hand panel.</span></li>
+              <li><span class="help-text">The checkbox shows / hides a part or a whole group.</span></li>
+              <li><span class="help-text">Type in <b>Search parts</b> (or press <kbd>/</kbd>) to filter by name or key — <kbd>Enter</kbd> opens the first match.</span></li>
+              <li><span class="help-text"><b>Compact list</b> folds each bearing into one row.</span></li>
+              <li><span class="help-text">Every change rebuilds the model automatically.</span></li>
+            </ul>
+          </section>
+          <section class="help-section">
+            <h3>Export &amp; share</h3>
+            <ul class="help-list">
+              <li><span class="help-text">Right panel → <b>Export</b>: STL / 3MF for 3D printing, OBJ / GLB for CAD.</span></li>
+              <li><span class="help-text"><b>G-Code &amp; BOM (CAM)</b>: CNC / Wire-EDM G-code, BOM (CSV), mass report.</span></li>
+              <li><span class="help-text"><b>Share</b> copies a link that restores these settings — the values live in the link only, nothing is uploaded.</span></li>
+              <li><span class="help-text">Settings are saved in this browser; <b>Workspace</b> → Export / Import (.json) moves them.</span></li>
+            </ul>
+          </section>
+        </div>
+      </dialog>
     </div>
   </body>
 </html>
