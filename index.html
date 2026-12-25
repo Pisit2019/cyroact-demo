@@ -419,7 +419,7 @@
 
       #status {
         position: absolute;
-        left: 250px;
+        left: 382px;
         bottom: 12px;
         padding: 6px 10px;
         border-radius: 6px;
@@ -427,6 +427,24 @@
         font-size: 12px;
         color: #333;
         pointer-events: none;
+      }
+
+      /* ---------------------------------------------------------------
+         Axis view triad มุมล่างซ้ายของจอ 3D (เหนือ status pill)
+         คลิก X/Y/Z แล้วกล้องไถลไปมุมมองแกนนั้น (render/axisGizmo.ts)
+         --------------------------------------------------------------- */
+      #axis-gizmo {
+        position: absolute;
+        left: 250px;
+        bottom: 10px;
+        display: block;
+        width: 120px;
+        height: 120px;
+        border-radius: 10px;
+        background: rgba(23, 26, 31, 0.55);
+        touch-action: none;
+        user-select: none;
+        z-index: 11;
       }
 
       /* ตัวแสดงอัตราทด/มุมขบ — เหมือน annotation ของ GUI 2D
@@ -450,7 +468,7 @@
         z-index: 12; /* เหนือ sidebar (10) — ห้ามถูกบัง ทุกขนาดจอ */
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-qVEs4I0u.js"></script>
+    <script type="module" crossorigin src="./assets/index-o36rWnde.js"></script>
   </head>
   <body>
     <div id="app">
@@ -458,6 +476,7 @@
       <div id="sidebar"></div>
       <div id="gui-root"></div>
       <div id="core-readout"></div>
+      <canvas id="axis-gizmo" aria-label="Axis view selector: click X, Y or Z to look along that axis"></canvas>
       <div id="status">Loading 3D scene…</div>
     </div>
   </body>

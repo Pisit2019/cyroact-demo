@@ -18,6 +18,8 @@ locally in the browser with WebGL. No install, no account, no backend.
   (`#p=...`), never sent to a server
 - Export: STL (per part), OBJ, 3MF, and CNC G-code
 - English UI, dark sidebar, keyboard shortcuts, section / x-ray / explode views
+- X/Y/Z axis-view triad (bottom-left of the 3D view): hover to see the view name,
+  click any axis to smoothly snap the camera to that view
 
 ## Preset configurations
 
