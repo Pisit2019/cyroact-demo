@@ -37,7 +37,7 @@
       content="Adjust geometry live, inspect every part, and export STL, 3MF or G-code. Free in-browser demo — no install."
     />
     <meta name="twitter:image" content="https://cyroact.com/og-image.png" />
-    <title>CYROACT — Cycloidal Gearbox 3D Configurator (STL / 3MF / G-code)</title>
+    <title data-i18n="CYROACT — Cycloidal Gearbox 3D Configurator (STL / 3MF / G-code)">CYROACT — Cycloidal Gearbox 3D Configurator (STL / 3MF / G-code)</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -728,6 +728,125 @@
       }
 
       /* ---------------------------------------------------------------
+         Language dialog — เลือกภาษา (ปุ่ม 🌐 ใน quick actions)
+         --------------------------------------------------------------- */
+      #lang-dialog {
+        width: min(540px, calc(100vw - 32px));
+        max-height: min(80vh, 620px);
+        padding: 0;
+        border: 1px solid #444444;
+        border-radius: 10px;
+        background: #1f1f1f;
+        color: #ebebeb;
+        font-family: 'Leelawadee UI', 'Noto Sans Thai', system-ui, sans-serif;
+        font-size: 12.5px;
+        line-height: 1.5;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+        color-scheme: dark;
+      }
+
+      #lang-dialog[open] {
+        display: flex;
+        flex-direction: column;
+      }
+
+      #lang-dialog::backdrop {
+        background: rgba(10, 12, 16, 0.55);
+      }
+
+      #lang-close {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: 1px solid #3a3a3a;
+        border-radius: 6px;
+        background: #2a2a2a;
+        color: #ebebeb;
+        font-size: 16px;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      #lang-close:hover {
+        background: #3a3a3a;
+        color: #ffffff;
+      }
+
+      .lang-body {
+        padding: 12px 16px 16px;
+        overflow-y: auto;
+      }
+
+      .lang-hint {
+        margin: 0 0 10px;
+        color: #b9c0c8;
+        font-size: 12px;
+      }
+
+      .lang-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+
+      .lang-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 38px;
+        padding: 7px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.05);
+        color: #ebebeb;
+        font: 600 13px 'Leelawadee UI', 'Noto Sans Thai', system-ui, sans-serif;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .lang-item:hover {
+        background: rgba(255, 255, 255, 0.13);
+        border-color: rgba(255, 255, 255, 0.26);
+      }
+
+      .lang-item:focus-visible {
+        outline: 2px solid #4c9aff;
+        outline-offset: 1px;
+      }
+
+      .lang-item.active {
+        border-color: #4c9aff;
+        background: rgba(76, 154, 255, 0.16);
+      }
+
+      .lang-check {
+        flex: none;
+        width: 14px;
+        color: #8ab4f8;
+        font-size: 12px;
+      }
+
+      .lang-native {
+        flex: 1;
+      }
+
+      .lang-english {
+        color: #9aa3ad;
+        font-size: 11px;
+        font-weight: 500;
+      }
+
+      @media (max-width: 480px) {
+        .lang-list {
+          grid-template-columns: 1fr;
+        }
+
+        .lang-english {
+          display: none;
+        }
+      }
+
+      /* ---------------------------------------------------------------
          แถบปุ่มลอยของ "ชิ้นที่เลือกอยู่" (ล่างกลางจอ เหนือ status pill)
          + tooltip ชื่อชิ้นตอน hover ในมุมมอง 3D (main.ts / ui/partActions.ts)
          --------------------------------------------------------------- */
@@ -1156,38 +1275,65 @@
         }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-D5eHFE5r.js"></script>
+    <script type="module" crossorigin src="./assets/index-C6Ig0qGG.js"></script>
   </head>
   <body>
     <div id="app">
-      <a class="skip-link" id="skip-to-controls" href="#gui-root">Skip to controls panel</a>
+      <a class="skip-link" id="skip-to-controls" href="#gui-root" data-i18n="Skip to controls panel">Skip to controls panel</a>
       <canvas
         id="viewport"
         role="img"
         aria-label="3D view of the cycloidal gearbox — click a part to select it, drag to orbit, right-drag to pan, scroll to zoom"
+        data-i18n-aria-label="3D view of the cycloidal gearbox — click a part to select it, drag to orbit, right-drag to pan, scroll to zoom"
       ></canvas>
-      <div id="sidebar" role="complementary" aria-label="Parts list"></div>
+      <div id="sidebar" role="complementary" aria-label="Parts list" data-i18n-aria-label="Parts list"></div>
       <div id="sidebar-backdrop" aria-hidden="true" hidden></div>
-      <div id="gui-root" tabindex="-1" role="region" aria-label="Controls panel"></div>
-      <div id="core-readout" role="note" aria-label="Gear ratio and maximum mesh angle"></div>
-      <div id="quick-actions" role="toolbar" aria-label="Quick actions">
+      <div id="gui-root" tabindex="-1" role="region" aria-label="Controls panel" data-i18n-aria-label="Controls panel"></div>
+      <div id="core-readout" role="note" aria-label="Gear ratio and maximum mesh angle" data-i18n-aria-label="Gear ratio and maximum mesh angle"></div>
+      <div id="quick-actions" role="toolbar" aria-label="Quick actions" data-i18n-aria-label="Quick actions">
         <button
           type="button"
           id="sidebar-toggle"
           aria-controls="sidebar"
           aria-expanded="false"
           title="Show or hide the parts list"
+          data-i18n-title="Show or hide the parts list"
         >
-          ☰ Parts
+          ☰ <span data-i18n="Parts">Parts</span>
         </button>
-        <button type="button" id="qa-share" title="Copy a share link that restores these settings">
-          🔗 Share
+        <button
+          type="button"
+          id="qa-share"
+          title="Copy a share link that restores these settings"
+          data-i18n-title="Copy a share link that restores these settings"
+        >
+          🔗 <span data-i18n="Share">Share</span>
         </button>
-        <button type="button" id="qa-export" title="Open the export options in the Controls panel">
-          ⬇ Export
+        <button
+          type="button"
+          id="qa-export"
+          title="Open the export options in the Controls panel"
+          data-i18n-title="Open the export options in the Controls panel"
+        >
+          ⬇ <span data-i18n="Export">Export</span>
         </button>
-        <button type="button" id="qa-help" title="Quick guide: mouse, keyboard shortcuts and tips (?)">
-          ? Help
+        <button
+          type="button"
+          id="qa-help"
+          title="Quick guide: mouse, keyboard shortcuts and tips (?)"
+          data-i18n-title="Quick guide: mouse, keyboard shortcuts and tips (?)"
+        >
+          ? <span data-i18n="Help">Help</span>
+        </button>
+        <button
+          type="button"
+          id="qa-lang"
+          aria-label="Change language"
+          data-i18n-aria-label="Change language"
+          title="Change language"
+          data-i18n-title="Change language"
+        >
+          🌐 <span id="qa-lang-label">EN</span>
         </button>
       </div>
       <canvas
@@ -1195,66 +1341,88 @@
         tabindex="0"
         role="application"
         aria-label="Axis view selector: Right, Left, Back, Front, Top and Bottom views. With the triad focused, use the arrow keys to choose a view and Enter to apply it, or click an axis letter."
+        data-i18n-aria-label="Axis view selector: Right, Left, Back, Front, Top and Bottom views. With the triad focused, use the arrow keys to choose a view and Enter to apply it, or click an axis letter."
       ></canvas>
-      <div id="part-actions" role="toolbar" aria-label="Selected part actions" hidden></div>
+      <div id="part-actions" role="toolbar" aria-label="Selected part actions" data-i18n-aria-label="Selected part actions" hidden></div>
       <div id="part-tooltip" role="tooltip" hidden><span class="pt-label"></span><span class="pt-key"></span></div>
-      <div id="status" role="status" aria-live="polite" aria-atomic="true">Loading 3D scene…</div>
+      <div id="status" role="status" aria-live="polite" aria-atomic="true" data-i18n="Loading 3D scene…">Loading 3D scene…</div>
+      <dialog id="lang-dialog" aria-labelledby="lang-title">
+        <div class="help-head">
+          <h2 id="lang-title" data-i18n="Interface language">Interface language</h2>
+          <button
+            type="button"
+            id="lang-close"
+            aria-label="Close"
+            data-i18n-aria-label="Close"
+            title="Close (Esc)"
+            data-i18n-title="Close (Esc)"
+          >
+            ×
+          </button>
+        </div>
+        <div class="lang-body">
+          <p class="lang-hint" data-i18n="Choose the interface language. The page reloads and your settings stay saved.">
+            Choose the interface language. The page reloads and your settings stay saved.
+          </p>
+          <div id="lang-list" class="lang-list" role="list"></div>
+        </div>
+      </dialog>
       <dialog id="help-dialog" aria-labelledby="help-title">
         <div class="help-head">
-          <h2 id="help-title">CYROACT — Quick guide</h2>
-          <button type="button" id="help-close" aria-label="Close help" title="Close (Esc)">×</button>
+          <h2 id="help-title" data-i18n="CYROACT — Quick guide">CYROACT — Quick guide</h2>
+          <button type="button" id="help-close" aria-label="Close help" data-i18n-aria-label="Close help" title="Close (Esc)" data-i18n-title="Close (Esc)">×</button>
         </div>
         <div class="help-body">
           <section class="help-section">
-            <h3>Move the camera</h3>
+            <h3 data-i18n="Move the camera">Move the camera</h3>
             <ul class="help-list">
-              <li><span class="help-keys"><kbd>Left drag</kbd></span><span class="help-text">Orbit around the model</span></li>
-              <li><span class="help-keys"><kbd>Right drag</kbd></span><span class="help-text">Pan the view</span></li>
-              <li><span class="help-keys"><kbd>Wheel</kbd> <kbd>Pinch</kbd></span><span class="help-text">Zoom in / out</span></li>
-              <li><span class="help-keys"><kbd>X</kbd> <kbd>Y</kbd> <kbd>Z</kbd></span><span class="help-text">Click an axis on the triad (bottom-left) — the camera glides to that view. Keyboard: focus the triad with <kbd>Tab</kbd>, pick with arrow keys, apply with <kbd>Enter</kbd></span></li>
+              <li><span class="help-keys"><kbd data-i18n="Left drag">Left drag</kbd></span><span class="help-text" data-i18n="Orbit around the model">Orbit around the model</span></li>
+              <li><span class="help-keys"><kbd data-i18n="Right drag">Right drag</kbd></span><span class="help-text" data-i18n="Pan the view">Pan the view</span></li>
+              <li><span class="help-keys"><kbd data-i18n="Wheel">Wheel</kbd> <kbd data-i18n="Pinch">Pinch</kbd></span><span class="help-text" data-i18n="Zoom in / out">Zoom in / out</span></li>
+              <li><span class="help-keys"><kbd>X</kbd> <kbd>Y</kbd> <kbd>Z</kbd></span><span class="help-text" data-i18n-html="Click an axis on the triad (bottom-left) — the camera glides to that view. Keyboard: focus the triad with <kbd>Tab</kbd>, pick with arrow keys, apply with <kbd>Enter</kbd>">Click an axis on the triad (bottom-left) — the camera glides to that view. Keyboard: focus the triad with <kbd>Tab</kbd>, pick with arrow keys, apply with <kbd>Enter</kbd></span></li>
             </ul>
           </section>
           <section class="help-section">
-            <h3>Keyboard shortcuts</h3>
+            <h3 data-i18n="Keyboard shortcuts">Keyboard shortcuts</h3>
             <ul class="help-list">
-              <li><span class="help-keys"><kbd>Space</kbd></span><span class="help-text">Play / pause animation</span></li>
-              <li><span class="help-keys"><kbd>I</kbd></span><span class="help-text">Isolate the selected part</span></li>
-              <li><span class="help-keys"><kbd>Ctrl</kbd> <kbd>Z</kbd></span><span class="help-text">Undo the last change</span></li>
-              <li><span class="help-keys"><kbd>R</kbd></span><span class="help-text">Back to the opening view</span></li>
-              <li><span class="help-keys"><kbd>F</kbd></span><span class="help-text">Frame the visible parts</span></li>
-              <li><span class="help-keys"><kbd>P</kbd></span><span class="help-text">Perspective / parallel projection</span></li>
-              <li><span class="help-keys"><kbd>E</kbd></span><span class="help-text">Explode view on / off</span></li>
-              <li><span class="help-keys"><kbd>X</kbd></span><span class="help-text">X-Ray on / off</span></li>
-              <li><span class="help-keys"><kbd>B</kbd></span><span class="help-text">Outline edges on / off</span></li>
-              <li><span class="help-keys"><kbd>C</kbd></span><span class="help-text">Section view on / off</span></li>
-              <li><span class="help-keys"><kbd>G</kbd> <kbd>A</kbd></span><span class="help-text">Grid / axes on / off</span></li>
-              <li><span class="help-keys"><kbd>/</kbd></span><span class="help-text">Search parts</span></li>
-              <li><span class="help-keys"><kbd>?</kbd></span><span class="help-text">This guide</span></li>
-              <li><span class="help-text">Everything works from the keyboard too — <kbd>Tab</kbd> reaches every control (the first <kbd>Tab</kbd> offers <b>Skip to controls</b>), focus is outlined in blue, and with reduced motion enabled the camera snaps instead of gliding.</span></li>
+              <li><span class="help-keys"><kbd>Space</kbd></span><span class="help-text" data-i18n="Play / pause animation">Play / pause animation</span></li>
+              <li><span class="help-keys"><kbd>I</kbd></span><span class="help-text" data-i18n="Isolate the selected part">Isolate the selected part</span></li>
+              <li><span class="help-keys"><kbd>Ctrl</kbd> <kbd>Z</kbd></span><span class="help-text" data-i18n="Undo the last change">Undo the last change</span></li>
+              <li><span class="help-keys"><kbd>R</kbd></span><span class="help-text" data-i18n="Back to the opening view">Back to the opening view</span></li>
+              <li><span class="help-keys"><kbd>F</kbd></span><span class="help-text" data-i18n="Frame the visible parts">Frame the visible parts</span></li>
+              <li><span class="help-keys"><kbd>P</kbd></span><span class="help-text" data-i18n="Perspective / parallel projection">Perspective / parallel projection</span></li>
+              <li><span class="help-keys"><kbd>E</kbd></span><span class="help-text" data-i18n="Explode view on / off">Explode view on / off</span></li>
+              <li><span class="help-keys"><kbd>X</kbd></span><span class="help-text" data-i18n="X-Ray on / off">X-Ray on / off</span></li>
+              <li><span class="help-keys"><kbd>B</kbd></span><span class="help-text" data-i18n="Outline edges on / off">Outline edges on / off</span></li>
+              <li><span class="help-keys"><kbd>C</kbd></span><span class="help-text" data-i18n="Section view on / off">Section view on / off</span></li>
+              <li><span class="help-keys"><kbd>G</kbd> <kbd>A</kbd></span><span class="help-text" data-i18n="Grid / axes on / off">Grid / axes on / off</span></li>
+              <li><span class="help-keys"><kbd>/</kbd></span><span class="help-text" data-i18n="Search parts">Search parts</span></li>
+              <li><span class="help-keys"><kbd>?</kbd></span><span class="help-text" data-i18n="This guide">This guide</span></li>
+              <li><span class="help-text" data-i18n-html="Everything works from the keyboard too — <kbd>Tab</kbd> reaches every control (the first <kbd>Tab</kbd> offers <b>Skip to controls</b>), focus is outlined in blue, and with reduced motion enabled the camera snaps instead of gliding.">Everything works from the keyboard too — <kbd>Tab</kbd> reaches every control (the first <kbd>Tab</kbd> offers <b>Skip to controls</b>), focus is outlined in blue, and with reduced motion enabled the camera snaps instead of gliding.</span></li>
             </ul>
           </section>
           <section class="help-section">
-            <h3>Parts &amp; parameters</h3>
+            <h3 data-i18n="Parts & parameters">Parts &amp; parameters</h3>
             <ul class="help-list">
-              <li><span class="help-text"><b>Click</b> a part in the 3D view or the parts list (on phones: <b>☰ Parts</b>) to edit it in the Controls panel. Hover = blue, selected = amber; click empty space to deselect.</span></li>
-              <li><span class="help-text">On phones and small screens the parts list opens as a slide-in drawer from <b>☰ Parts</b> (or <kbd>/</kbd>) — tap a part to jump straight to its parameters.</span></li>
-              <li><span class="help-text"><b>◎ Isolate</b> (or <kbd>I</kbd>) shows only the selected part — press again to bring everything back.</span></li>
-              <li><span class="help-text"><b>Reset part</b> restores the selected part's parameters; <b>↩ Undo</b> (<kbd>Ctrl</kbd> <kbd>Z</kbd>) steps back through changes.</span></li>
-              <li><span class="help-text">The checkbox shows / hides a part or a whole group.</span></li>
-              <li><span class="help-text">Type in <b>Search parts</b> (or press <kbd>/</kbd>) to filter by name or key — <kbd>Enter</kbd> opens the first match.</span></li>
-              <li><span class="help-text"><b>Compact list</b> folds each bearing into one row.</span></li>
-              <li><span class="help-text">Every change rebuilds the model automatically.</span></li>
+              <li><span class="help-text" data-i18n-html="<b>Click</b> a part in the 3D view or the parts list (on phones: <b>☰ Parts</b>) to edit it in the Controls panel. Hover = blue, selected = amber; click empty space to deselect."><b>Click</b> a part in the 3D view or the parts list (on phones: <b>☰ Parts</b>) to edit it in the Controls panel. Hover = blue, selected = amber; click empty space to deselect.</span></li>
+              <li><span class="help-text" data-i18n-html="On phones and small screens the parts list opens as a slide-in drawer from <b>☰ Parts</b> (or <kbd>/</kbd>) — tap a part to jump straight to its parameters.">On phones and small screens the parts list opens as a slide-in drawer from <b>☰ Parts</b> (or <kbd>/</kbd>) — tap a part to jump straight to its parameters.</span></li>
+              <li><span class="help-text" data-i18n-html="<b>◎ Isolate</b> (or <kbd>I</kbd>) shows only the selected part — press again to bring everything back."><b>◎ Isolate</b> (or <kbd>I</kbd>) shows only the selected part — press again to bring everything back.</span></li>
+              <li><span class="help-text" data-i18n-html="<b>Reset part</b> restores the selected part's parameters; <b>↩ Undo</b> (<kbd>Ctrl</kbd> <kbd>Z</kbd>) steps back through changes."><b>Reset part</b> restores the selected part's parameters; <b>↩ Undo</b> (<kbd>Ctrl</kbd> <kbd>Z</kbd>) steps back through changes.</span></li>
+              <li><span class="help-text" data-i18n="The checkbox shows / hides a part or a whole group.">The checkbox shows / hides a part or a whole group.</span></li>
+              <li><span class="help-text" data-i18n-html="Type in <b>Search parts</b> (or press <kbd>/</kbd>) to filter by name or key — <kbd>Enter</kbd> opens the first match.">Type in <b>Search parts</b> (or press <kbd>/</kbd>) to filter by name or key — <kbd>Enter</kbd> opens the first match.</span></li>
+              <li><span class="help-text" data-i18n-html="<b>Compact list</b> folds each bearing into one row."><b>Compact list</b> folds each bearing into one row.</span></li>
+              <li><span class="help-text" data-i18n="Every change rebuilds the model automatically.">Every change rebuilds the model automatically.</span></li>
             </ul>
           </section>
           <section class="help-section">
-            <h3>Export &amp; share</h3>
+            <h3 data-i18n="Export & share">Export &amp; share</h3>
             <ul class="help-list">
-              <li><span class="help-text">Right panel → <b>Export</b>: STL / 3MF for 3D printing, OBJ / GLB for CAD.</span></li>
-              <li><span class="help-text"><b>G-Code &amp; BOM (CAM)</b>: CNC / Wire-EDM G-code, BOM (CSV), mass report.</span></li>
-              <li><span class="help-text"><b>Share</b> copies a link that restores these settings — the values live in the link only, nothing is uploaded.</span></li>
-              <li><span class="help-text"><b>Workspace → Examples</b> loads ready-made setups: Default 9:1, FDM clearance, Mode 2 or two discs.</span></li>
-              <li><span class="help-text">Settings are saved in this browser; <b>Workspace</b> → Export / Import (.json) moves them.</span></li>
-              <li><span class="help-text">Tried the viewer? <a href="./feedback/">Share feedback &amp; comments</a> — public, via GitHub Discussions.</span></li>
+              <li><span class="help-text" data-i18n-html="Right panel → <b>Export</b>: STL / 3MF for 3D printing, OBJ / GLB for CAD.">Right panel → <b>Export</b>: STL / 3MF for 3D printing, OBJ / GLB for CAD.</span></li>
+              <li><span class="help-text" data-i18n-html="<b>G-Code & BOM (CAM)</b>: CNC / Wire-EDM G-code, BOM (CSV), mass report."><b>G-Code &amp; BOM (CAM)</b>: CNC / Wire-EDM G-code, BOM (CSV), mass report.</span></li>
+              <li><span class="help-text" data-i18n-html="<b>Share</b> copies a link that restores these settings — the values live in the link only, nothing is uploaded."><b>Share</b> copies a link that restores these settings — the values live in the link only, nothing is uploaded.</span></li>
+              <li><span class="help-text" data-i18n-html="<b>Workspace → Examples</b> loads ready-made setups: Default 9:1, FDM clearance, Mode 2 or two discs."><b>Workspace → Examples</b> loads ready-made setups: Default 9:1, FDM clearance, Mode 2 or two discs.</span></li>
+              <li><span class="help-text" data-i18n-html="Settings are saved in this browser; <b>Workspace</b> → Export / Import (.json) moves them.">Settings are saved in this browser; <b>Workspace</b> → Export / Import (.json) moves them.</span></li>
+              <li><span class="help-text" data-i18n-html="Tried the viewer? <a href=&quot;./feedback/&quot;>Share feedback &amp; comments</a> — public, via GitHub Discussions.">Tried the viewer? <a href="./feedback/">Share feedback &amp; comments</a> — public, via GitHub Discussions.</span></li>
             </ul>
           </section>
         </div>

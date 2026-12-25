@@ -32,8 +32,11 @@ locally in the browser with WebGL. No install, no account, no backend.
   the 3D view
 - Export grouped by purpose: 3D printing (STL, STL per part, 3MF), CAD / mesh
   (OBJ, GLB), screenshot, and CNC G-code / BOM under CAM
-- English UI, dark sidebar, keyboard shortcuts, section / x-ray / explode views,
-  and a `?` quick-guide dialog (mouse, shortcuts, parts, export)
+- Interface in 12 languages — English, ไทย, 简体中文, 日本語, 한국어, Español,
+  Français, Deutsch, Português, Русский, العربية, हिन्दी — chosen from the 🌐
+  button in the quick-action bar (saved in the browser; first visit follows the
+  browser language), plus dark sidebar, keyboard shortcuts, section / x-ray /
+  explode views, and a `?` quick-guide dialog (mouse, shortcuts, parts, export)
 - Workspace ▸ **Examples** dropdown: load a ready-made setup in one click —
   Default 9:1, FDM print (0.3 mm hole clearance), Mode 2 (output rotates) or
   Two discs (higher torque); it also shows *Custom / current settings* once you
