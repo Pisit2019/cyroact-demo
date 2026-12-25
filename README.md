@@ -12,7 +12,10 @@ locally in the browser with WebGL. No install, no account, no backend.
 - Parametric single-stage cycloidal drive: pin circle Ø, pin count, eccentricity,
   housing size, disc count, print clearance, and more
 - 68 individual parts with a searchable list (`/` focuses search), per-part parameter
-  panel, visibility toggles, and hover tooltips on every control
+  panel, visibility toggles, and hover tooltips on every control; parts are shown
+  as an indented folder tree under each group (Output, Reduction, Input, Auxiliary)
+  with a vertical guide line, and compact mode nests bearing components one level
+  deeper like a file explorer
 - Pick parts right in the 3D view: hover for a blue glow + name tooltip, click to
   select (amber glow, sidebar/panel follow, empty click deselects), `I` or the
   floating bar to Isolate, Reset part to defaults, and `Ctrl+Z` to undo the last

@@ -366,10 +366,14 @@
         color: #a3abb3;
       }
 
+      /* รายการลูกเยื้องเข้า + เส้นนำแนวตั้งเหมือน plan tree ของ Explorer
+         (เส้นอยู่ใต้ช่องติ๊กของหัวกลุ่ม · ลูกเยื้องเข้ามาอีก ~16px ไม่ตรงกับชื่อกลุ่ม) */
       .sb-parts {
         display: flex;
         flex-direction: column;
-        padding: 2px 6px 8px;
+        margin-left: 12px;
+        padding: 2px 2px 8px 8px;
+        border-left: 1px solid #3a3a3a;
       }
 
       /* Compact: ตลับลูกปืน 3 ชิ้นยุบเป็นแถวเดียว (กางดู component ได้) */
@@ -432,7 +436,7 @@
         display: flex;
         align-items: center;
         gap: 7px;
-        padding: 0 6px 0 4px;
+        padding: 0 4px;
         border-radius: 5px;
       }
 
