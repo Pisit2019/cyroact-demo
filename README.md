@@ -31,9 +31,13 @@ locally in the browser with WebGL. No install, no account, no backend.
   (`#p=...`), never sent to a server; quick Share / Export / Help buttons sit over
   the 3D view
 - Export grouped by purpose: 3D printing (STL, STL per part, 3MF), CAD / mesh
-  (OBJ, GLB), STEP assembly (single-file AP214 analytic B-rep of all visible
-  parts, written in pure TypeScript — no CAD kernel needed), screenshot, and
-  CNC G-code / BOM under CAM
+  (OBJ, GLB), STEP assembly (single-file AP214 of all visible parts, written in
+  pure TypeScript — no CAD kernel needed), screenshot, and CNC G-code / BOM
+  under CAM. A **STEP mode** dropdown picks the STEP geometry: *Analytic B-rep*
+  (true planes / cylinders / spheres / tori, smooth in CAD — default) or
+  *Faceted mesh* (every face a triangle, works for any mesh, but the full
+  assembly is ~500 MB and takes ~30–40 s); the choice is remembered in this
+  browser only
 - Interface in 12 languages — English, ไทย, 简体中文, 日本語, 한국어, Español,
   Français, Deutsch, Português, Русский, العربية, हिन्दी — chosen from the 🌐
   button in the quick-action bar (saved in the browser; first visit follows the
