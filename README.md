@@ -1,7 +1,7 @@
 # CYROACT — Cycloidal Gearbox 3D Configurator
 
 Free, browser-based 3D configurator for cycloidal gearboxes. Adjust the geometry,
-inspect every part, animate the drive, and export STL / 3MF / G-code — all computed
+inspect every part, animate the drive, and export STL / 3MF / STEP / G-code — all computed
 locally in the browser with WebGL. No install, no account, no backend.
 
 **Live demo:** https://cyroact.com/
@@ -31,7 +31,9 @@ locally in the browser with WebGL. No install, no account, no backend.
   (`#p=...`), never sent to a server; quick Share / Export / Help buttons sit over
   the 3D view
 - Export grouped by purpose: 3D printing (STL, STL per part, 3MF), CAD / mesh
-  (OBJ, GLB), screenshot, and CNC G-code / BOM under CAM
+  (OBJ, GLB), STEP assembly (single-file AP214 analytic B-rep of all visible
+  parts, written in pure TypeScript — no CAD kernel needed), screenshot, and
+  CNC G-code / BOM under CAM
 - Interface in 12 languages — English, ไทย, 简体中文, 日本語, 한국어, Español,
   Français, Deutsch, Português, Русский, العربية, हिन्दी — chosen from the 🌐
   button in the quick-action bar (saved in the browser; first visit follows the
