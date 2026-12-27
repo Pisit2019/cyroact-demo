@@ -61,6 +61,15 @@ locally in the browser with WebGL. No install, no account, no backend.
   with minimum gap and worst phase; click a row to select the part in 3D, and
   download the report as CSV (UTF-8). Nominal geometry only — tolerances,
   thermal effects and elastic deformation are not included
+- **Engineering ▸ preliminary calculator**: live-force, Hertz line-contact
+  stress (hardened steel–steel or steel–bronze), bearing loads/speeds and
+  ISO 281 L10 rating life for six bearing groups, plus a rough efficiency
+  estimate with low/high band. Preloaded SKF catalog C ratings (61802 / 61902
+  / 6002 / 6202 / 61809 / 61810) apply only when bore × OD × width match
+  exactly; override C per size or reset to catalog values. Inputs and overrides
+  are saved in this browser only (not in share links), update live, and are
+  translated into all 12 interface languages. Preliminary estimate only — not a
+  substitute for FEA, supplier verification, or certification
 - Accessibility: landmark roles and labels on every region (skip link to the
   Controls panel, live status announcements, labelled controls), visible focus
   rings, full keyboard support for the X/Y/Z view triad (Tab to it, arrow keys
