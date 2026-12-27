@@ -132,6 +132,176 @@
       }
 
       /* ---------------------------------------------------------------
+         r54 Analysis — แผงผลตรวจระยะเผื่อ/การชนใน lil-gui (panel.ts)
+         ปุ่ม Analyze/CSV เป็นคอนโทรลเลอร์ lil-gui ปกติ; แผงผล (.an-panel)
+         เป็น DOM ของเราเองต่อท้ายใน $children — แถวผลคลิกเพื่อเลือกชิ้นใน 3D
+         --------------------------------------------------------------- */
+      .lil-gui .an-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 2px 4px 6px;
+        font-size: 11px;
+        line-height: 1.35;
+        white-space: normal;
+      }
+
+      .lil-gui .an-panel [hidden] {
+        display: none !important;
+      }
+
+      .lil-gui .an-summary {
+        font-weight: 700;
+        color: #ebebeb;
+      }
+
+      .lil-gui .an-summary--ok {
+        color: #9be79b;
+      }
+
+      .lil-gui .an-summary--warn {
+        color: #ffd166;
+      }
+
+      .lil-gui .an-summary--fail {
+        color: #ff8a8a;
+      }
+
+      .lil-gui .an-stale {
+        padding: 3px 6px;
+        border: 1px solid #6b5416;
+        border-radius: 4px;
+        background: #3a2f0d;
+        color: #ffe08a;
+        font-size: 10px;
+      }
+
+      .lil-gui .an-panel.is-stale .an-list {
+        opacity: 0.55;
+      }
+
+      .lil-gui .an-empty,
+      .lil-gui .an-hint,
+      .lil-gui .an-disclaimer {
+        color: #bdbdbd;
+        font-size: 10px;
+        line-height: 1.35;
+      }
+
+      .lil-gui .an-disclaimer {
+        font-style: italic;
+        opacity: 0.85;
+      }
+
+      .lil-gui .an-list {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .lil-gui .an-row {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        width: 100%;
+        margin: 0;
+        padding: 4px 6px;
+        border: 1px solid #3b3b3b;
+        border-left: 3px solid #666666;
+        border-radius: 4px;
+        background: #2a2a2a;
+        color: #ebebeb;
+        font: inherit;
+        line-height: 1.35;
+        text-align: left;
+        white-space: normal;
+        cursor: pointer;
+        transition: background-color 120ms ease, border-color 120ms ease;
+      }
+
+      .lil-gui .an-row:not(:disabled):hover {
+        background: #343434;
+        border-color: #5a5a5a;
+      }
+
+      .lil-gui .an-row:focus-visible {
+        outline: 2px solid #4d9fff;
+        outline-offset: 1px;
+      }
+
+      .lil-gui .an-row:disabled {
+        cursor: default;
+        opacity: 0.85;
+      }
+
+      .lil-gui .an-row--ok {
+        border-left-color: #4cae4c;
+      }
+
+      .lil-gui .an-row--warn {
+        border-left-color: #e6b800;
+      }
+
+      .lil-gui .an-row--fail {
+        border-left-color: #e05252;
+      }
+
+      .lil-gui .an-row--skipped {
+        border-left-color: #666666;
+      }
+
+      .lil-gui .an-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 4px;
+      }
+
+      .lil-gui .an-pair {
+        font-weight: 600;
+      }
+
+      .lil-gui .an-badge {
+        flex: none;
+        padding: 0 4px;
+        border-radius: 3px;
+        font-size: 9.5px;
+        font-weight: 700;
+        line-height: 1.55;
+        text-transform: uppercase;
+      }
+
+      .lil-gui .an-badge--ok {
+        background: #234d23;
+        color: #b6f0b6;
+      }
+
+      .lil-gui .an-badge--warn {
+        background: #5a4a12;
+        color: #ffe08a;
+      }
+
+      .lil-gui .an-badge--fail {
+        background: #5c2020;
+        color: #ffb3b3;
+      }
+
+      .lil-gui .an-badge--skipped {
+        background: #3a3a3a;
+        color: #c9c9c9;
+      }
+
+      .lil-gui .an-type {
+        white-space: normal;
+      }
+
+      .lil-gui .an-meta {
+        color: #bdbdbd;
+        font-size: 10px;
+        white-space: normal;
+      }
+
+      /* ---------------------------------------------------------------
          Sidebar ซ้าย — ผังชิ้นส่วนแบบโฟลเดอร์ (งาน 2: standalone viewer)
          คลิกชิ้น → partPanel (แผงขวา) แสดงสไลเดอร์ของชิ้นนั้น
          --------------------------------------------------------------- */
@@ -1275,7 +1445,7 @@
         }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-CFspWtpu.js"></script>
+    <script type="module" crossorigin src="./assets/index-D-6LRfgI.js"></script>
   </head>
   <body>
     <div id="app">

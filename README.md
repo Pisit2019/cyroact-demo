@@ -54,6 +54,13 @@ locally in the browser with WebGL. No install, no account, no backend.
   Default 9:1, FDM print (0.3 mm hole clearance), Mode 2 (output rotates) or
   Two discs (higher torque); it also shows *Custom / current settings* once you
   tweak anything, and loads through the same undo / share-link / autosave path
+- **Analysis ▸ clearance & interference analyzer**: rigid-body geometric check of
+  16 fits — cycloidal disc ↔ housing pins/stator swept over 72 crank phases,
+  axial disc stack, output pins and hole depth, shaft fits, bolt pattern and
+  screw clearance, flange/adapter holes — labelled OK / Warn / Fail / Skipped
+  with minimum gap and worst phase; click a row to select the part in 3D, and
+  download the report as CSV (UTF-8). Nominal geometry only — tolerances,
+  thermal effects and elastic deformation are not included
 - Accessibility: landmark roles and labels on every region (skip link to the
   Controls panel, live status announcements, labelled controls), visible focus
   rings, full keyboard support for the X/Y/Z view triad (Tab to it, arrow keys
