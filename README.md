@@ -1,7 +1,7 @@
 # CYROACT — Cycloidal Gearbox 3D Configurator
 
 Free, browser-based 3D configurator for cycloidal gearboxes. Adjust the geometry,
-inspect every part, animate the drive, and export STL / 3MF / STEP / G-code — all computed
+inspect every part, animate the drive, and export STL / 3MF / STEP / DXF / SVG / G-code — all computed
 locally in the browser with WebGL. No install, no account, no backend.
 
 **Live demo:** https://cyroact.com/
@@ -33,7 +33,11 @@ locally in the browser with WebGL. No install, no account, no backend.
 - Export grouped by purpose: 3D printing (STL, STL per part, 3MF), CAD / mesh
   (OBJ, GLB), STEP assembly (single-file AP214 of all visible parts, written in
   pure TypeScript — no CAD kernel needed), screenshot, and CNC G-code / BOM
-  under CAM. A **STEP mode** dropdown picks the STEP geometry: *Analytic B-rep*
+  under CAM. A **2D profiles (DXF / SVG)** folder exports flat cutting profiles
+  for every cycloidal disc plus the active housing as **DXF R12** or **SVG**
+  (one ZIP, in mm, layered `OUTLINE`, `PROFILE`, `BORE`, `HOLES`) — nominal
+  geometry only, so add kerf compensation in your CAM. A **STEP mode** dropdown
+  picks the STEP geometry: *Analytic B-rep*
   (true planes / cylinders / spheres / tori, smooth in CAD — default) or
   *Faceted mesh* (every face a triangle, works for any mesh, but the full
   assembly is ~500 MB and takes ~30–40 s); the choice is remembered in this
