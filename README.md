@@ -34,8 +34,11 @@ locally in the browser with WebGL. No install, no account, no backend.
   (OBJ, GLB), STEP assembly (single-file AP214 of all visible parts, written in
   pure TypeScript — no CAD kernel needed), screenshot, and CNC G-code / BOM
   under CAM. A **2D profiles (DXF / SVG)** folder exports flat cutting profiles
-  for every cycloidal disc plus the active housing as **DXF R12** or **SVG**
-  (one ZIP, in mm, layered `OUTLINE`, `PROFILE`, `BORE`, `HOLES`) — nominal
+  for every cycloidal disc, the active housing and six flat plates (output
+  flange, output/input flange plates, motor input flange plate, output/input
+  end plates) as **DXF R12** or **SVG** (one ZIP, in mm, layered `OUTLINE`,
+  `PROFILE`, `BORE`, `HOLES`, `STEP` — `STEP` marks depth steps, counterbores
+  and partial-depth holes, detailed per part in the ZIP's `README.txt`) — nominal
   geometry only, so add kerf compensation in your CAM. A **STEP mode** dropdown
   picks the STEP geometry: *Analytic B-rep*
   (true planes / cylinders / spheres / tori, smooth in CAD — default) or
