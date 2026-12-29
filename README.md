@@ -54,9 +54,10 @@ locally in the browser with WebGL. No install, no account, no backend.
   colour swatch or type any `#rrggbb` hex value; it applies live and is saved
   in this browser only (not in workspace files or share links)
 - Workspace ▸ **Examples** dropdown: load a ready-made setup in one click —
-  Default 9:1, FDM print (0.3 mm hole clearance), Mode 2 (output rotates) or
-  Two discs (higher torque); it also shows *Custom / current settings* once you
-  tweak anything, and loads through the same undo / share-link / autosave path
+  Default 9:1, FDM print (0.3 mm hole clearance), Mode 2 (output rotates),
+  Two discs (higher torque) or Robotic arm (current build); it also shows
+  *Custom / current settings* once you tweak anything, and loads through the
+  same undo / share-link / autosave path
 - **Analysis ▸ clearance & interference analyzer**: rigid-body geometric check of
   16 fits — cycloidal disc ↔ housing pins/stator swept over 72 crank phases,
   axial disc stack, output pins and hole depth, shaft fits, bolt pattern and
@@ -101,6 +102,7 @@ direct links:
 | FDM print — 0.3 mm hole clearance | https://cyroact.com/#p=eyJ2IjoxLCJwIjp7InByaW50X2NsZWFyYW5jZSI6MC4zfX0 |
 | Mode 2 — output rotates | https://cyroact.com/#p=eyJ2IjoxLCJwIjp7Im1vZGVfZmlnIjoxfX0 |
 | Two discs — higher torque | https://cyroact.com/#p=eyJ2IjoxLCJwIjp7Im51bV9wbGF0ZXMiOjJ9fQ |
+| Robotic arm — current build | https://cyroact.com/#p=eyJ2IjoxLCJwIjp7ImNsZWFyYW5jZSI6MCwicmFkaXVzX3R3byI6MjQsImZsYW5nZV9oaWdoMDIiOjUsImlucHV0X2lubmVyX2JlYXJpbmciOjgsImlucHV0X2hpZ2h0X2JlYXJpbmciOjUsIm9mZnNldF9kcml2ZV9oaWdoMDEiOjUsIndpZGVfb3IiOjMwLCJ3aWRlX2hpZ2h0Ijo1LCJlbmRfcGxhdGVfaGlnaHQiOjEwfX0 |
 
 ## Theory
 
