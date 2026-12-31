@@ -55,7 +55,8 @@ locally in the browser with WebGL. No install, no account, no backend.
   in this browser only (not in workspace files or share links)
 - Workspace ▸ **Examples** dropdown: load a ready-made setup in one click —
   Default 9:1, FDM print (0.3 mm hole clearance), Mode 2 (output rotates),
-  Two discs (higher torque) or Robotic arm (current build); it also shows
+  Two discs (higher torque), Robotic arm (current build) or Robot dog joint
+  (GO-M8010-6, 6:1 ≈ 1:6.33, Ø92.5 × 42.3 mm); it also shows
   *Custom / current settings* once you tweak anything, and loads through the
   same undo / share-link / autosave path
 - **Analysis ▸ clearance & interference analyzer**: rigid-body geometric check of
@@ -103,6 +104,12 @@ direct links:
 | Mode 2 — output rotates | https://cyroact.com/#p=eyJ2IjoxLCJwIjp7Im1vZGVfZmlnIjoxfX0 |
 | Two discs — higher torque | https://cyroact.com/#p=eyJ2IjoxLCJwIjp7Im51bV9wbGF0ZXMiOjJ9fQ |
 | Robotic arm — current build | https://cyroact.com/#p=eyJ2IjoxLCJwIjp7ImNsZWFyYW5jZSI6MCwicmFkaXVzX3R3byI6MjQsImZsYW5nZV9oaWdoMDIiOjUsImlucHV0X2lubmVyX2JlYXJpbmciOjgsImlucHV0X2hpZ2h0X2JlYXJpbmciOjUsIm9mZnNldF9kcml2ZV9oaWdoMDEiOjUsIndpZGVfb3IiOjMwLCJ3aWRlX2hpZ2h0Ijo1LCJlbmRfcGxhdGVfaGlnaHQiOjEwfX0 |
+| Robot dog joint — GO-M8010-6 (N = 7, 6:1 ≈ 1:6.33, Ø92.5 × 42.3 mm) | https://cyroact.com/#p=eyJ2IjoxLCJwIjp7IlJkIjoxNy4xLCJwIjo0LjMsIm91dHB1dF9waW5zIjoyLjYsInNsZWV2ZV9vdXRlciI6OSwib2Zmc2V0X291dGVyX3BpbnMiOjYsImUiOjEuNywiTiI6NywiZCI6OC42LCJob3VzaW5nX3BpbnMiOjIuNiwiRCI6NjguNSwib3V0ZXJfaG91c2luZ19yYWRpdXMiOjQ2LjI1LCJyYWRpdXNfb25lIjoxMiwicmFkaXVzX3R3byI6MjEuNCwib2Zmc2V0X2RyaXZlX291dGVyIjoxMC4zLCJ3aWRlX29yIjoyNy44LCJob2xlX3JhZGl1cyI6Mi4yLCJib2x0X2NpcmNsZSI6NDIuMywiZnBfb3V0X2hvbGVfcGl0Y2giOjE1LjQsImZwX291dF9ob2xlX3JhZGl1cyI6Mi4xLCJmcF9vdXRfdGhpY2tuZXNzIjo2LjEsImZwX291dF9yMTRfZGVwdGgiOjEuNywiZnBtaV9yMjQiOjIwLjYsImZwbWlfcjIiOjEuNywiZnBtaV9iY2QiOjcuMywiZnBtaV9oaWdoMDEiOjQuMn19 |
+
+The Robot dog joint preset approximates the Unitree GO-M8010-6 joint actuator
+(official size 96.5 × 92.5 × 42.3 mm including connector protrusion, reduction
+ratio 1:6.33, 23.7 N·m peak torque) inside the viewer's round cycloidal
+envelope: Ø92.5 × 42.3 mm, N = 7 → 6:1 (the closest integer cycloidal ratio).
 
 ## Theory
 
